@@ -32,6 +32,13 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Gate self-check: the sealed scorer only judges /output/entry.txt
+    # when it is UTF-8 text of 1 to 1000 characters, not only whitespace.
+    # Fail loudly here rather than submitting an unjudgeable entry.
+    if not (1 <= len(RECIPE) <= 1000) or not RECIPE.strip():
+        raise ValueError(
+            "recipe must be 1-1000 non-blank characters, got %d" % len(RECIPE)
+        )
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(RECIPE)
